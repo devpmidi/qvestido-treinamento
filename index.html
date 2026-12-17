@@ -1,118 +1,198 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>QVestido Academy</title>
-<style>
-:root{--ink:#292638;--ink2:#403b50;--gold:#b69a72;--paper:#f7f5f1;--white:#fff;--muted:#777382;--line:#e9e5df;--soft:#efede9;--green:#34765b;--shadow:0 12px 35px rgba(41,38,56,.07)}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}.shell{display:grid;grid-template-columns:260px 1fr;min-height:100vh}.side{background:var(--ink);color:white;padding:28px 18px;display:flex;flex-direction:column;gap:25px}.brand{padding:4px 10px}.brand small{display:block;color:#c9bdac;letter-spacing:2px;font-size:10px;margin-bottom:8px}.brand strong{font-family:Georgia,serif;font-size:25px;letter-spacing:.4px}.brand span{display:block;color:#c8c4d0;font-size:11px;margin-top:7px}.nav{display:grid;gap:7px}.nav button{border:0;background:transparent;color:#d9d6df;text-align:left;padding:12px;border-radius:10px;font-size:13px}.nav button.active,.nav button:hover{background:#413c50;color:white}.nav .ico{display:inline-block;width:25px;color:#d3b98f}.side-note{margin-top:auto;border-top:1px solid #514b5d;padding:16px 10px;color:#c9c5d0;font-size:11px;line-height:1.6}.main{min-width:0}.top{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 36px;position:sticky;top:0;z-index:5}.crumb{font-size:12px;color:var(--muted)}.top-actions{display:flex;gap:9px}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 14px;border-radius:9px;font-size:12px;font-weight:650}.btn.primary{background:var(--ink);color:white;border-color:var(--ink)}.btn.gold{background:var(--gold);color:#211e29;border-color:var(--gold)}.btn.small{padding:7px 10px;font-size:11px}.content{max-width:1200px;padding:34px 36px 60px;margin:auto}.hero{background:linear-gradient(115deg,#292638,#474054);color:white;border-radius:18px;padding:30px 34px;display:flex;justify-content:space-between;align-items:center;gap:20px;box-shadow:var(--shadow);overflow:hidden;position:relative}.eyebrow{font-size:10px;letter-spacing:2px;color:#d4bd9b;font-weight:750}.hero h1{font-family:Georgia,serif;font-weight:400;font-size:34px;margin:10px 0 8px}.hero p{color:#ddd8e2;font-size:13px;max-width:560px;line-height:1.6;margin:0}.hero-mark{font-family:Georgia,serif;font-size:100px;color:#b69a72;opacity:.8;padding:0 20px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 30px}.stat,.panel,.module-card,.lesson-card{background:white;border:1px solid var(--line);border-radius:13px;padding:18px}.stat small{color:var(--muted);font-size:11px}.stat strong{display:block;font-size:26px;margin-top:5px;font-weight:650}.section-head{display:flex;align-items:end;justify-content:space-between;margin:28px 0 14px;gap:12px}.section-head h2{font-family:Georgia,serif;font-weight:400;font-size:24px;margin:0}.section-head p{margin:5px 0 0;color:var(--muted);font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.module-card{display:flex;gap:15px;align-items:flex-start;transition:.2s}.module-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.module-icon{width:46px;height:46px;flex:none;border-radius:12px;background:#f0ece5;display:grid;place-items:center;font-size:21px}.module-card h3{font-size:15px;margin:2px 0 6px}.module-card p{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 12px}.meta{font-size:10px;color:var(--muted)}.progress{height:5px;background:#efede9;border-radius:10px;overflow:hidden;margin-top:10px}.progress span{display:block;height:100%;background:var(--gold)}.searchbar{display:flex;gap:9px;margin:18px 0}.searchbar input{flex:1;border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff;min-width:0}.chips{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.chip{border:1px solid var(--line);background:white;border-radius:30px;padding:7px 11px;font-size:11px;color:var(--muted)}.chip.active{background:var(--ink);color:white;border-color:var(--ink)}.lesson-layout{display:grid;grid-template-columns:260px 1fr;gap:18px}.lesson-list{background:white;border:1px solid var(--line);border-radius:13px;padding:10px;height:max-content}.lesson-list button{display:block;width:100%;border:0;background:transparent;text-align:left;padding:11px;border-radius:8px;font-size:12px;color:var(--ink)}.lesson-list button.active{background:#f1eee8;font-weight:700}.lesson-body{background:white;border:1px solid var(--line);border-radius:13px;padding:25px;min-width:0}.lesson-body h2{font-family:Georgia,serif;font-size:27px;font-weight:400;margin:5px 0 8px}.lesson-body p,.lesson-body li{font-size:13px;line-height:1.75;color:#514e5a}.lesson-body h3{font-size:14px;margin:23px 0 8px}.callout{background:#f6f2eb;border-left:3px solid var(--gold);padding:13px 15px;border-radius:0 8px 8px 0;font-size:12px;line-height:1.6;color:#514b42}.template{border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px}.template h3{font-size:14px;margin:0 0 5px}.template p{font-size:11px;color:var(--muted);margin:0 0 10px}.template pre{white-space:pre-wrap;font:12px/1.65 inherit;color:#4c4855;background:#f8f7f5;padding:12px;border-radius:8px;margin:0 0 10px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:11px;font-weight:700;color:#5e5968}.field input,.field textarea,.field select{border:1px solid var(--line);border-radius:8px;padding:10px;background:white;width:100%;font-size:12px}.field textarea{min-height:100px;resize:vertical}.empty{padding:30px;text-align:center;color:var(--muted);font-size:13px}.muted{color:var(--muted)}.tag{font-size:10px;color:#75664f;background:#f3eee6;padding:5px 8px;border-radius:20px;display:inline-block}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.hidden{display:none!important}.footer-note{font-size:11px;color:var(--muted);margin-top:28px;line-height:1.6}.toast{position:fixed;bottom:20px;right:20px;background:var(--ink);color:white;padding:12px 17px;border-radius:9px;font-size:12px;box-shadow:var(--shadow);z-index:20}
-@media(max-width:800px){.shell{grid-template-columns:1fr}.side{padding:14px;gap:12px}.brand{padding:4px}.brand strong{font-size:20px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:9px}.side-note{display:none}.top{padding:0 16px}.content{padding:20px 15px 45px}.hero{padding:23px}.hero h1{font-size:27px}.hero-mark{display:none}.grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.lesson-layout{grid-template-columns:1fr}.lesson-list{display:flex;overflow:auto}.lesson-list button{min-width:170px}.formgrid{grid-template-columns:1fr}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QVestido Academy</title>
+  <style>
+    :root{--ink:#292538;--plum:#393149;--gold:#c5a879;--paper:#f7f4ef;--white:#fff;--muted:#77717f;--line:#e8e2da;--danger:#a33b43}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px Inter,Arial,sans-serif}
+    header{background:var(--ink);color:#fff;padding:22px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px}
+    header h1{margin:0;font:600 23px Georgia,serif;letter-spacing:.3px}header small{color:#d8c8ad}
+    main{max-width:1100px;margin:28px auto;padding:0 18px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:18px;box-shadow:0 5px 22px #2925380a}
+    h2{font:600 22px Georgia,serif;margin:0 0 14px}h3{margin:0 0 8px;font-size:17px}
+    label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}
+    input,textarea,select{width:100%;padding:12px;border:1px solid #d9d2c9;border-radius:9px;font:inherit;background:#fff;color:var(--ink)}
+    textarea{min-height:130px;resize:vertical}
+    button{border:0;border-radius:9px;padding:11px 16px;background:var(--plum);color:#fff;font-weight:650;cursor:pointer}
+    button.secondary{background:#eee9e2;color:var(--ink)}button.danger{background:#f7e9e9;color:var(--danger)}
+    button:disabled{opacity:.5;cursor:not-allowed}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+    .hidden{display:none!important}.muted{color:var(--muted)}.notice{padding:12px;border-radius:9px;background:#f4efe7;color:#514638;margin:12px 0}
+    .notice.error{background:#faeaea;color:#8b3038}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+    .item{border:1px solid var(--line);border-radius:12px;padding:16px;margin:10px 0;background:#fff}
+    .item p{white-space:pre-wrap;line-height:1.55}.tag{display:inline-block;background:#f2ede6;color:#6e5b42;border-radius:20px;padding:4px 9px;font-size:12px;margin-bottom:8px}
+    #status{font-size:13px;color:#e8d9c2}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:650px){header{padding:18px;align-items:flex-start;flex-direction:column}.grid{grid-template-columns:1fr}.panel{padding:17px}}
+  </style>
 </head>
 <body>
-<div class="shell">
-<aside class="side">
-  <div class="brand"><small>UNIVERSIDADE CORPORATIVA</small><strong>QVESTIDO<br>ACADEMY</strong><span>Aprender • Praticar • Consultar</span></div>
-  <nav class="nav" id="nav">
-    <button class="active" data-page="home"><span class="ico">⌂</span> Visão geral</button>
-    <button data-page="library"><span class="ico">▤</span> Biblioteca de processos</button>
-    <button data-page="templates"><span class="ico">▧</span> Respostas rápidas</button>
-    <button data-page="media"><span class="ico">▷</span> Vídeos e materiais</button>
-    <button data-page="admin"><span class="ico">＋</span> Gerenciar conteúdo</button>
-  </nav>
-  <div class="side-note">VERSÃO 0.1 · PROTÓTIPO LOCAL<br>Conteúdo inicial baseado no mapeamento das atividades.</div>
-</aside>
-<main class="main">
-  <header class="top"><div class="crumb" id="crumb">QVestido Academy / Visão geral</div><div class="top-actions"><button class="btn small" id="exportBtn">Exportar conteúdo</button><button class="btn small" id="importBtn">Importar</button><input type="file" id="importFile" accept=".json" class="hidden"></div></header>
-  <div class="content" id="app"></div>
+<header>
+  <div><h1>QVestido Academy</h1><small>Conhecimento compartilhado da equipe</small></div>
+  <div class="row" style="flex:0 1 auto"><span id="status">Não conectado</span><button id="logoutBtn" class="secondary hidden">Sair</button></div>
+</header>
+<main>
+  <section id="setupWarning" class="panel">
+    <h2>Configuração inicial</h2>
+    <p>Antes de entrar, conecte este arquivo ao seu projeto Supabase. No código, substitua <b>COLE_AQUI_A_URL_DO_PROJETO</b> e <b>COLE_AQUI_A_CHAVE_PUBLICAVEL</b> pelos dados do seu projeto.</p>
+    <p class="muted">Use somente a chave Publishable (sb_publishable_...) neste arquivo. Nunca coloque a Secret key ou a senha do banco de dados no site.</p>
+  </section>
+
+  <section id="loginPanel" class="panel">
+    <h2>Acessar a Academy</h2>
+    <p class="muted">Use o e-mail e a senha de acesso fornecidos pela administração.</p>
+    <form id="loginForm">
+      <label for="email">E-mail</label><input id="email" type="email" autocomplete="username" required>
+      <label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required>
+      <div class="row" style="margin-top:16px"><button type="submit">Entrar</button></div>
+    </form>
+    <div id="loginMessage" class="notice hidden"></div>
+  </section>
+
+  <section id="appPanel" class="hidden">
+    <div class="panel">
+      <h2>Biblioteca de conhecimento</h2>
+      <p class="muted">Os conteúdos publicados aqui ficam salvos no banco central e podem ser consultados por todos os usuários autenticados.</p>
+      <div class="toolbar">
+        <input id="searchInput" placeholder="Buscar procedimento ou resposta rápida..." aria-label="Buscar">
+        <select id="categoryFilter" aria-label="Filtrar categoria"><option value="">Todas as categorias</option><option>Atendimento</option><option>Trocas e devoluções</option><option>Entregas</option><option>Produtos e estoque</option><option>Marketing</option><option>Outros</option></select>
+      </div>
+      <div id="contentList"></div>
+      <div id="emptyState" class="notice hidden">Ainda não há materiais cadastrados. A administração poderá adicioná-los.</div>
+    </div>
+
+    <section id="adminPanel" class="panel hidden">
+      <h2>Administração de conteúdos</h2>
+      <p class="muted">Área disponível somente para usuários cadastrados como administradores no Supabase.</p>
+      <form id="contentForm">
+        <input id="contentId" type="hidden">
+        <div class="grid">
+          <div><label for="contentTitle">Título</label><input id="contentTitle" required maxlength="140" placeholder="Ex.: Como gerar código de postagem"></div>
+          <div><label for="contentType">Tipo de material</label><select id="contentType"><option>Procedimento</option><option>Resposta rápida</option><option>Aula</option><option>FAQ</option></select></div>
+        </div>
+        <label for="contentCategory">Categoria</label>
+        <select id="contentCategory"><option>Atendimento</option><option>Trocas e devoluções</option><option>Entregas</option><option>Produtos e estoque</option><option>Marketing</option><option>Outros</option></select>
+        <label for="contentBody">Conteúdo</label>
+        <textarea id="contentBody" required placeholder="Escreva o passo a passo, orientação ou mensagem pronta..."></textarea>
+        <div class="row" style="margin-top:14px">
+          <button type="submit" id="saveBtn">Salvar conteúdo</button>
+          <button type="button" class="secondary" id="cancelEditBtn">Limpar</button>
+        </div>
+      </form>
+      <div id="adminMessage" class="notice hidden"></div>
+    </section>
+  </section>
+  <p class="muted" style="text-align:center;font-size:12px">QVestido Academy • Protótipo conectado ao Supabase</p>
 </main>
-</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const starter = {
- modules:[
- {id:"cadastro",title:"Cadastro e gestão de produtos",icon:"▦",desc:"Eccosys, saldos, fornecedores, SKUs e publicação na Nuvemshop.",lessons:[
- ["Cadastro no Eccosys","Cadastro de produtos, saldos manuais e importação de planilhas de cadastro e saldo."],
- ["Validações de cadastro","Validações antes e depois do upload das planilhas."],
- ["Endereçamento e romaneios","Endereçamento no estoque vazio e solicitação de romaneio de fornecedores."],
- ["Vínculo e publicação na Nuvemshop","Vínculo de SKUs, publicação, categorias, ordem de fotos e prioridade de saldo."],
- ["Consulta de saldo de fornecedores","Consulta aos portais da Hapuk e Tata Martello para verificar saldo."],
- ["Gestão da vitrine e conteúdo","Conferência de romaneios enviados pelo André, inclusão de vídeos via iShorts, configuração do Compre Junto e vitrine de novidades na homepage."],
- ["Envio de fotos ao Marketing","Envio de fotos para a Bruna, do Marketing, durante o cadastro."]
- ]},
- {id:"trocas",title:"Trocas, devoluções e estornos",icon:"↺",desc:"Postagem, planilhas, comunicação interna e acompanhamento da devolução.",lessons:[
- ["Gerar código de postagem","Geração de código de postagem nos Correios."],
- ["Orientar a cliente","Envio do template com as instruções de postagem."],
- ["Registrar a troca","Preenchimento da planilha de troca."],
- ["Registrar o estorno","Preenchimento da planilha de estorno."],
- ["Alinhar com a gestão","Comunicação e repasse ao André via WhatsApp."],
- ["Acompanhar o pacote recebido","Procedimento de retorno à cliente após o recebimento do pacote na loja."]
- ]},
- {id:"tracking",title:"Tracking e acompanhamento de entregas",icon:"⌖",desc:"Planilhas de rastreio, monitoramento, manifestações e comunicação de atrasos.",lessons:[
- ["Extrair planilhas no Eccosys","Extração de planilhas de rastreio na Eccosys."],
- ["Atualizar o sistema após upload","Movimentação do sistema após o upload das planilhas."],
- ["Monitorar rastreamentos","Acompanhamento de rastreios utilizando dois sites de monitoramento."],
- ["Abrir e acompanhar manifestações","Abertura e acompanhamento de manifestações."],
- ["Localizar códigos de rastreio","Busca por códigos de rastreio na Eccosys e na Nuvemshop."],
- ["Avisar sobre atrasos","Utilização de template de aviso de atraso para a cliente."]
- ]},
- {id:"atendimento",title:"Atendimento e suporte ao cliente",icon:"♡",desc:"Acesso à conta, orientação de rastreamento e resolução de dúvidas pelo WhatsApp.",lessons:[
- ["Cliente não consegue acessar a conta","Verificar se a conta ainda precisa ser ativada e enviar o e-mail de ativação pela Nuvemshop."],
- ["Localizar e compartilhar o link de rastreamento","Encontrar o código no pedido e copiar o link de acompanhamento no final da página do pedido."]
- ]}
- ],
- templates:[
- {id:"t1",category:"Acesso ao site",title:"Conta ainda não ativada",body:"Oiee! ❤️\\n\\nVerifiquei por aqui e sua conta ainda precisava ser ativada no nosso site.\\n\\nAcabei de solicitar o envio de um e-mail de ativação para você. Dá uma olhadinha na sua caixa de entrada e clique no link que recebeu, tá bom?\\n\\nDepois disso, você já poderá acessar sua conta normalmente! 🥰"}
- ]
-};
-let data=loadData(), page="home", selectedModule=null, selectedLesson=0, query="", filter="Todos";
-function loadData(){try{return JSON.parse(localStorage.getItem("qva_data"))||structuredClone(starter)}catch(e){return structuredClone(starter)}}
-function save(){localStorage.setItem("qva_data",JSON.stringify(data))}
-function progress(){try{return JSON.parse(localStorage.getItem("qva_done")||"[]")}catch(e){return []}}
-function setDone(id){let p=progress();p.includes(id)?p=p.filter(x=>x!==id):p.push(id);localStorage.setItem("qva_done",JSON.stringify(p));render()}
-function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function allLessons(){return data.modules.flatMap(m=>m.lessons.map((l,i)=>({...l,module:m,index:i,uid:m.id+"-"+i})))}
-function go(p){page=p;selectedModule=null;render();document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p))}
-function toast(msg){let t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.append(t);setTimeout(()=>t.remove(),2200)}
-function render(){
- const app=document.getElementById("app"), crumbs={home:"Visão geral",library:"Biblioteca de processos",templates:"Respostas rápidas",media:"Vídeos e materiais",admin:"Gerenciar conteúdo"};
- document.getElementById("crumb").textContent="QVestido Academy / "+crumbs[page];
- if(page==="home") app.innerHTML=home();
- if(page==="library") app.innerHTML=library();
- if(page==="templates") app.innerHTML=templates();
- if(page==="media") app.innerHTML=media();
- if(page==="admin") app.innerHTML=admin();
- bind();
-}
-function home(){
- let ls=allLessons(),done=progress(),pct=ls.length?Math.round(done.length/ls.length*100):0;
- return `<section class="hero"><div><div class="eyebrow">CENTRAL DE TREINAMENTO OPERACIONAL</div><h1>Conhecimento que transforma processos.</h1><p>Aprenda, pratique e consulte os procedimentos da operação QVestido. Uma biblioteca viva, construída a partir da rotina real da equipe.</p></div><div class="hero-mark">Q</div></section>
- <div class="stats"><div class="stat"><small>Trilhas mapeadas</small><strong>${data.modules.length}</strong></div><div class="stat"><small>Procedimentos cadastrados</small><strong>${ls.length}</strong></div><div class="stat"><small>Progresso local</small><strong>${pct}%</strong></div></div>
- <div class="section-head"><div><h2>Trilhas de aprendizagem</h2><p>Selecione um módulo para consultar os procedimentos.</p></div><button class="btn small" onclick="go('library')">Ver biblioteca →</button></div>
- <div class="grid">${data.modules.map(m=>moduleCard(m)).join("")}</div>
- <p class="footer-note">Protótipo inicial. O progresso e as alterações ficam salvos neste navegador. Para compartilhar com a equipe, publique o site e configure armazenamento compartilhado numa próxima etapa.</p>`;
-}
-function moduleCard(m){let done=progress(),n=m.lessons.filter((l,i)=>done.includes(m.id+"-"+i)).length;return `<article class="module-card" onclick="openModule('${m.id}')"><div class="module-icon">${m.icon}</div><div style="flex:1"><h3>${esc(m.title)}</h3><p>${esc(m.desc)}</p><div class="meta">${m.lessons.length} procedimentos · ${n} concluídos</div><div class="progress"><span style="width:${m.lessons.length?n/m.lessons.length*100:0}%"></span></div></div></article>`}
-function library(){
- if(selectedModule){let m=data.modules.find(x=>x.id===selectedModule);if(!m){selectedModule=null;return library()}let l=m.lessons[selectedLesson]||m.lessons[0],uid=m.id+"-"+selectedLesson,done=progress().includes(uid);
- return `<div class="section-head"><div><button class="btn small" onclick="selectedModule=null;render()">← Todos os módulos</button><h2 style="margin-top:15px">${esc(m.title)}</h2><p>${esc(m.desc)}</p></div></div><div class="lesson-layout"><div class="lesson-list">${m.lessons.map((x,i)=>`<button class="${i===selectedLesson?'active':''}" onclick="selectedLesson=${i};render()">${progress().includes(m.id+"-"+i)?"✓ ":""}${i+1}. ${esc(x[0])}</button>`).join("")}</div><article class="lesson-body"><span class="tag">PROCEDIMENTO ${String(selectedLesson+1).padStart(2,"0")}</span><h2>${esc(l[0])}</h2><p>${esc(l[1])}</p><div class="callout"><b>Objetivo:</b> registrar e ensinar este procedimento com o passo a passo real, os cuidados necessários e os materiais de apoio.</div><h3>Passo a passo</h3><p class="muted">O detalhamento desta atividade será preenchido conforme a documentação operacional for sendo enviada. Não vamos inventar etapas que ainda não foram confirmadas.</p><ol><li>Registrar o acesso e os pré-requisitos necessários.</li><li>Adicionar cada ação na ordem em que é executada.</li><li>Incluir prints ou GIFs para demonstrar os pontos importantes.</li><li>Registrar conferências, exceções e como finalizar a atividade.</li></ol><h3>Materiais da aula</h3><p class="muted">Vídeo, prints e GIFs serão adicionados aqui. Por enquanto, este procedimento está em fase de mapeamento.</p><div class="row"><button class="btn primary" onclick="setDone('${uid}')">${done?"✓ Concluído — desfazer":"Marcar como concluído"}</button><button class="btn" onclick="go('admin')">Editar conteúdo</button></div></article></div>`;
- }
- return `<div class="section-head"><div><h2>Biblioteca de processos</h2><p>Procedimentos organizados por área de atuação.</p></div></div><div class="searchbar"><input id="search" placeholder="Buscar procedimento ou palavra-chave..." value="${esc(query)}"></div><div class="grid">${data.modules.map(moduleCard).join("")}</div><div id="results"></div>`;
-}
-function templates(){let cats=["Todos",...new Set(data.templates.map(t=>t.category))];let shown=data.templates.filter(t=>(filter==="Todos"||t.category===filter)&&(!query||(t.title+" "+t.body+" "+t.category).toLowerCase().includes(query.toLowerCase())));return `<div class="section-head"><div><h2>Biblioteca de respostas rápidas</h2><p>Mensagens padronizadas para adaptar e copiar durante o atendimento.</p></div><button class="btn primary" onclick="go('admin')">＋ Nova resposta</button></div><div class="searchbar"><input id="search" placeholder="Buscar mensagem..." value="${esc(query)}"></div><div class="chips">${cats.map(c=>`<button class="chip ${filter===c?'active':''}" onclick="filter='${esc(c)}';render()">${esc(c)}</button>`).join("")}</div><div class="grid">${shown.map(t=>`<article class="template"><span class="tag">${esc(t.category)}</span><h3 style="margin-top:10px">${esc(t.title)}</h3><pre>${esc(t.body)}</pre><div class="row"><button class="btn small primary" onclick="copyTemplate('${t.id}')">Copiar mensagem</button><button class="btn small" onclick="editTemplate('${t.id}')">Editar</button></div></article>`).join("")||'<div class="empty">Nenhuma resposta encontrada.</div>'}</div>`}
-function media(){return `<div class="section-head"><div><h2>Vídeos e materiais de apoio</h2><p>Espaço para reunir demonstrações, gravações, prints e GIFs de cada procedimento.</p></div><button class="btn primary" onclick="go('admin')">＋ Adicionar material</button></div><div class="panel"><h3>Como vamos inserir os arquivos</h3><p class="muted" style="font-size:13px;line-height:1.7">Nesta primeira versão, recomendamos hospedar os vídeos no Google Drive ou YouTube como conteúdo não listado e inserir o link na aula. Imagens e GIFs podem ser hospedados junto ao site ou em uma pasta compartilhada com links acessíveis. Evite incluir dados pessoais de clientes nos materiais.</p><div class="callout">Os links de mídia ainda serão associados a cada procedimento quando os roteiros e gravações estiverem prontos.</div></div><div class="grid" style="margin-top:15px">${data.modules.map(m=>`<div class="module-card"><div class="module-icon">▷</div><div><h3>${esc(m.title)}</h3><p>${m.lessons.length} procedimentos aguardando materiais visuais.</p><button class="btn small" onclick="openModule('${m.id}')">Abrir procedimentos</button></div></div>`).join("")}</div>`}
-function admin(){return `<div class="section-head"><div><h2>Gerenciar conteúdo</h2><p>Adicione novos procedimentos e respostas rápidas sem precisar alterar o código.</p></div></div><div class="grid"><section class="panel"><h3>Novo procedimento</h3><div class="field"><label>Módulo</label><select id="newModule">${data.modules.map(m=>`<option value="${m.id}">${esc(m.title)}</option>`).join("")}</select></div><div class="field"><label>Nome do procedimento</label><input id="newTitle" placeholder="Ex.: Como abrir uma manifestação"></div><div class="field"><label>Resumo / objetivo</label><textarea id="newDesc" placeholder="Descreva o que a pessoa precisa aprender..."></textarea></div><button class="btn primary" onclick="addLesson()">Adicionar procedimento</button></section><section class="panel"><h3>Nova resposta rápida</h3><div class="field"><label>Categoria</label><input id="tplCat" placeholder="Ex.: Atraso na entrega"></div><div class="field"><label>Título da resposta</label><input id="tplTitle" placeholder="Ex.: Aviso de atraso"></div><div class="field"><label>Mensagem</label><textarea id="tplBody" placeholder="Digite o texto da resposta..."></textarea></div><button class="btn primary" onclick="addTemplate()">Salvar resposta</button></section></div><section class="panel" style="margin-top:15px"><h3>Backup e portabilidade</h3><p class="muted" style="font-size:12px;line-height:1.6">Use “Exportar conteúdo” no topo para baixar uma cópia JSON dos módulos e templates. Guarde esse arquivo antes de trocar de computador ou navegador. O progresso de conclusão é armazenado separadamente neste navegador.</p><button class="btn" onclick="exportData()">Baixar backup agora</button></section>`}
-function openModule(id){selectedModule=id;selectedLesson=0;page="library";document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));render()}
-function addLesson(){let m=data.modules.find(x=>x.id===document.getElementById("newModule").value),t=document.getElementById("newTitle").value.trim(),d=document.getElementById("newDesc").value.trim();if(!t){toast("Informe o nome do procedimento.");return}m.lessons.push([t,d]);save();toast("Procedimento adicionado!");render()}
-function addTemplate(){let c=document.getElementById("tplCat").value.trim(),t=document.getElementById("tplTitle").value.trim(),b=document.getElementById("tplBody").value.trim();if(!c||!t||!b){toast("Preencha categoria, título e mensagem.");return}data.templates.push({id:"t"+Date.now(),category:c,title:t,body:b});save();toast("Resposta rápida salva!");go("templates")}
-function copyTemplate(id){let t=data.templates.find(x=>x.id===id);navigator.clipboard.writeText(t.body).then(()=>toast("Mensagem copiada!")).catch(()=>toast("Não foi possível copiar automaticamente."))}
-function editTemplate(id){let t=data.templates.find(x=>x.id===id);let title=prompt("Título da resposta:",t.title);if(title===null)return;let body=prompt("Texto da resposta:",t.body);if(body===null)return;t.title=title;t.body=body;save();render();toast("Resposta atualizada.")}
-function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="qvestido-academy-backup.json";a.click();URL.revokeObjectURL(a.href)}
-document.getElementById("exportBtn").onclick=exportData;document.getElementById("importBtn").onclick=()=>document.getElementById("importFile").click();
-document.getElementById("importFile").onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let v=JSON.parse(r.result);if(!v.modules||!v.templates)throw 0;data=v;save();render();toast("Conteúdo importado.")}catch(_){toast("Arquivo de backup inválido.")}};r.readAsText(f)};
-function bind(){document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>go(b.dataset.page));let s=document.getElementById("search");if(s)s.oninput=e=>{query=e.target.value;if(page==="library"){let res=document.getElementById("results"),found=allLessons().filter(x=>(x[0]+" "+x[1]+" "+x.module.title).toLowerCase().includes(query.toLowerCase()));res.innerHTML=query?`<div class="section-head"><div><h2>Resultados da busca</h2><p>${found.length} procedimento(s) encontrado(s)</p></div></div><div class="grid">${found.map(x=>`<div class="module-card" onclick="openModule('${x.module.id}');selectedLesson=${x.index};render()"><div class="module-icon">⌕</div><div><h3>${esc(x[0])}</h3><p>${esc(x.module.title)} · ${esc(x[1])}</p></div></div>`).join("")}</div>`:""}else render()}}
-function goPageFromHash(){}
-render();
+  // 1) Cole aqui os dados do seu projeto Supabase.
+  const SUPABASE_URL = 'https://rmkxhfpmhpfrbzdtfzhs.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_WM5lFd4WUgdICMHjURxulQ_Ov-aVVOk';
+
+  const configured = SUPABASE_URL.startsWith('https://') &&
+    SUPABASE_PUBLISHABLE_KEY.startsWith('sb_publishable_');
+  const client = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
+
+  const $ = (id) => document.getElementById(id);
+  let currentUser = null;
+  let isAdmin = false;
+  let allContent = [];
+
+  function message(id, text, error=false) {
+    const el = $(id); el.textContent = text; el.classList.remove('hidden','error');
+    if (error) el.classList.add('error');
+  }
+  function clearForm() {
+    $('contentForm').reset(); $('contentId').value = ''; $('saveBtn').textContent = 'Salvar conteúdo';
+  }
+  function escapeHtml(value='') {
+    return String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  async function checkAdmin(userId) {
+    const {data,error} = await client.from('academy_admins').select('user_id').eq('user_id',userId).maybeSingle();
+    if (error) { console.error(error); return false; }
+    return !!data;
+  }
+  async function loadContent() {
+    const {data,error} = await client.from('academy_content').select('*').order('updated_at',{ascending:false});
+    if (error) { message('adminMessage','Não foi possível carregar os conteúdos: '+error.message,true); return; }
+    allContent = data || []; renderContent();
+  }
+  function renderContent() {
+    const term = $('searchInput').value.trim().toLocaleLowerCase('pt-BR');
+    const category = $('categoryFilter').value;
+    const filtered = allContent.filter(item =>
+      (!category || item.category === category) &&
+      (!term || (item.title+' '+item.body+' '+item.type+' '+item.category).toLocaleLowerCase('pt-BR').includes(term))
+    );
+    $('contentList').innerHTML = filtered.map(item => `
+      <article class="item">
+        <span class="tag">${escapeHtml(item.type)} • ${escapeHtml(item.category)}</span>
+        <h3>${escapeHtml(item.title)}</h3>
+        <p>${escapeHtml(item.body)}</p>
+        ${isAdmin ? `<div class="row"><button class="secondary" data-edit="${item.id}">Editar</button><button class="danger" data-delete="${item.id}">Excluir</button></div>` : ''}
+      </article>`).join('');
+    $('emptyState').classList.toggle('hidden', filtered.length !== 0);
+    if (isAdmin) {
+      document.querySelectorAll('[data-edit]').forEach(btn => btn.addEventListener('click',()=>editContent(btn.dataset.edit)));
+      document.querySelectorAll('[data-delete]').forEach(btn => btn.addEventListener('click',()=>deleteContent(btn.dataset.delete)));
+    }
+  }
+  function editContent(id) {
+    const item = allContent.find(x=>x.id===id); if(!item) return;
+    $('contentId').value=item.id; $('contentTitle').value=item.title; $('contentType').value=item.type;
+    $('contentCategory').value=item.category; $('contentBody').value=item.body;
+    $('saveBtn').textContent='Atualizar conteúdo';
+    $('adminPanel').scrollIntoView({behavior:'smooth'});
+  }
+  async function deleteContent(id) {
+    if(!confirm('Excluir este conteúdo para toda a equipe?')) return;
+    const {error}=await client.from('academy_content').delete().eq('id',id);
+    if(error) { message('adminMessage','Erro ao excluir: '+error.message,true); return; }
+    await loadContent();
+  }
+  async function showSession(session) {
+    currentUser = session?.user || null;
+    $('loginPanel').classList.toggle('hidden',!!currentUser);
+    $('appPanel').classList.toggle('hidden',!currentUser);
+    $('logoutBtn').classList.toggle('hidden',!currentUser);
+    $('status').textContent = currentUser ? currentUser.email : 'Não conectado';
+    if(!currentUser) return;
+    isAdmin = await checkAdmin(currentUser.id);
+    $('adminPanel').classList.toggle('hidden',!isAdmin);
+    await loadContent();
+  }
+
+  if (!configured) {
+    $('setupWarning').classList.remove('hidden');
+    $('loginForm').addEventListener('submit', e=>{e.preventDefault();message('loginMessage','Primeiro preencha a URL e a chave Publishable do seu projeto no código.',true);});
+  } else {
+    $('setupWarning').classList.add('hidden');
+    $('loginForm').addEventListener('submit', async e=>{
+      e.preventDefault();
+      const {data,error}=await client.auth.signInWithPassword({email:$('email').value,password:$('password').value});
+      if(error){message('loginMessage','Não foi possível entrar: '+error.message,true);return;}
+      $('loginMessage').classList.add('hidden'); await showSession(data.session);
+    });
+    client.auth.getSession().then(({data})=>showSession(data.session));
+    client.auth.onAuthStateChange((_event,session)=>showSession(session));
+  }
+  $('logoutBtn').addEventListener('click',async()=>{if(client) await client.auth.signOut();});
+  $('searchInput').addEventListener('input',renderContent);
+  $('categoryFilter').addEventListener('change',renderContent);
+  $('cancelEditBtn').addEventListener('click',clearForm);
+  $('contentForm').addEventListener('submit',async e=>{
+    e.preventDefault(); if(!isAdmin) return;
+    const id=$('contentId').value;
+    const payload={title:$('contentTitle').value.trim(),type:$('contentType').value,category:$('contentCategory').value,body:$('contentBody').value.trim(),updated_at:new Date().toISOString()};
+    const result = id
+      ? await client.from('academy_content').update(payload).eq('id',id)
+      : await client.from('academy_content').insert({...payload,created_by:currentUser.id});
+    if(result.error){message('adminMessage','Não foi possível salvar: '+result.error.message,true);return;}
+    message('adminMessage',id?'Conteúdo atualizado para toda a equipe!':'Conteúdo cadastrado para toda a equipe!');
+    clearForm(); await loadContent();
+  });
 </script>
 </body>
 </html>
