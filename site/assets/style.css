@@ -141,3 +141,32 @@ select:focus-visible {
 }
     outline-color: #555555;
 }
+
+/* Correção do menu lateral */
+
+#sidebar {
+    overflow-y: auto;
+}
+
+#sidebar .brand {
+    flex-shrink: 0;
+}
+
+#sidebar .brand img {
+    width: 160px !important;
+    height: 50px !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+    display: block;
+}
+
+#sidebar .brand small {
+    margin-top: 8px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: #333333;
+}
+
+#sidebar nav {
+    flex-shrink: 0;
+}
